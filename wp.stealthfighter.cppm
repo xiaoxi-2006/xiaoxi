@@ -3,37 +3,22 @@ export module airwars:warplane.stealthfighter; //warplane分区的子模块steal
 import std;
 using std::print;
 
-export class StealthFighter
+export class StealthFighter : public Fighter
 {
 public:
-    StealthFighter(int hp, int missiles);
-    ~StealthFighter();
+    StealthFighter(int hp_, int ammo_) : Fighter(hp_, ammo_) {
+        std::cout << "A stealth fighter has been created." << std::endl;
+    }
 
-    void fly();
-    void attack();
-    void hide();
-private:
-    int m_hitPoints;
-    int m_missiles;
+    ~StealthFighter() override {
+        std::cout << "A stealth fighter crashed." << std::endl;
+    }
+
+    void fly() override {
+        std::cout << "A stealth fighter is flying secretly (hp:" << hp << ", ammo:" << ammo << ")" << std::endl;
+    }
+
+    void attack() override {
+        std::cout << "A stealth fighter is striking secretly..." << std::endl;
+    }
 };
-
-StealthFighter::StealthFighter(int hp, int missiles)
-    :m_hitPoints{hp}, m_missiles{missiles}
-{
-    print("A stealth fighter has been created. ");
-}
-
-void StealthFighter::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void StealthFighter::attack()
-{
-    print("A stealth fighter is shooting and launching missiles...\n");
-}
-
-StealthFighter::~StealthFighter()
-{
-    print("A stealth fighter is crashing... ");
-}

@@ -4,75 +4,34 @@ import :warplane;
 import std;
 using std::vector;
 
+export class Scene {
+        private:
+            std::vector<Warplane*> warplanes; // 泛化存储所有战机
+        public:
+            // 泛化添加方法（替代原addBomber/addFighter等）
+            void addWarplane(Warplane* wp) {
+                warplanes.push_back(wp);
+                std::cout << "Add warplane to scene successfully." << std::endl;
+            }
 
-export class Scene
-{
-public:
-    void startBattle();
-    void addBomber(Bomber *b);
-    void addFighter(Fighter *f);
-    void addStealthFighter(StealthFighter *sf);
-    void addAntiSubmarine(AntiSubmarine *a);
-private:
-    std::vector<Bomber *> _bombers;
-    std::vector<Fighter *> _fighters;
-    std::vector<StealthFighter *> _stealthFighters;
-    std::vector<AntiSubmarine *> _antiSubmarines;
-};
+            // 批量执行攻击
+            void startBattle() {
+                for (auto wp : warplanes) {
+                    wp->attack();
+                }
+            }
 
-void Scene::startBattle()
-{
-    for(const auto &b:_bombers)
-        if(b)
-            b->attack();
-        else
-            std::cerr << "b is nullptr.";
+            // 析构自动释放所有战机内存
+            void Scene() {
+                for (auto wp : warplanes) {
+                    delete wp;
+                }
+                warplanes.clear();
+            }
 
-    for(const auto &f:_fighters)
-        if(f)
-            f->attack();
-        else
-            std::cerr << "f is nullptr.";
-
-    for(const auto &sf:_stealthFighters)
-        if(sf)
-            sf->attack();
-        else
-            std::cerr << "sf is nullptr.";
-
-    for(const auto &a:_antiSubmarines)
-        if(a)
-            a->attack();
-        else
-            std::cerr << "a is nullptr.";
-}
-
-void Scene::addBomber(Bomber *b)
-{
-    if(b)
-        _bombers.push_back(b);
-}
-
-void Scene::addFighter(Fighter *f)
-{
-    if(f)
-        _fighters.push_back(f);
-}
-
-
-void Scene::addStealthFighter(StealthFighter *sf)
-{
-    if(sf)
-        _stealthFighters.push_back(sf);
-}
-
-
-void Scene::addAntiSubmarine(AntiSubmarine *a)
-{
-    if(a)
-        _antiSubmarines.push_back(a);
-}
-
-
-
-
+            // 兼容原命名（可选，保证代码兼容）
+            void addBomber(Bomber* b) { addWarplane(b); }
+            void addFighter(Fighter* f) { addWarplane(f); }
+            void addStealthFighter(StealthFighter* sf) { addWarplane(sf); }
+            void addAntiSubmarine(AntiSubmarineFighter* a) { addWarplane(a); }
+        };

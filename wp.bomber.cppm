@@ -3,37 +3,23 @@ export module airwars:warplane.bomber; //warplane分区的子模块bomber的声�
 import std;
 using std::print;
 
-export class Bomber
+class Bomber : public Warplane
 {
 public:
-    Bomber(int hp, int bombs);
-    ~Bomber();
+    Bomber(int hp_, int ammo_) : Warplane(hp_, ammo_) {
+        std::cout << "A bomber has been created." << std::endl;
+    }
 
-    void fly();
-    void attack();
-private:
-    int m_hitPoints;
-    int m_bombs;
+    ~Bomber() override {
+        std::cout << "A bomber crashed." << std::endl;
+    }
+
+    void fly() override {
+        std::cout << "A bomber is flying (hp:" << hp << ", ammo:" << ammo << ")" << std::endl;
+
+    }
+    void attack() override {
+        std::cout << "A bomber is bombing..." << std::endl;
+
+    }
 };
-
-
-Bomber::Bomber(int hp, int bombs)
-    :m_hitPoints{hp}, m_bombs{bombs}
-{
-    print("A bomber has been created. ");
-}
-
-void Bomber::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void Bomber::attack()
-{
-    print("A bomber is dropping bombs...\n");
-}
-
-Bomber::~Bomber()
-{
-    print("A bomber is crashing... ");
-}

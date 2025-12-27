@@ -3,37 +3,22 @@ export module airwars:warplane.antisubmarine; //warplane分区的子模块antisu
 import std;
 using std::print;
 
-export class AntiSubmarine
+export class AntiSubmarineFighter : public Fighter
 {
 public:
-    AntiSubmarine(int hp, int depthCharges);
-    ~AntiSubmarine();
+    AntiSubmarineFighter(int hp_, int ammo_) : Fighter(hp_, ammo_) {
+        std::cout << "An antisubmarine fighter has been created." << std::endl;
+    }
 
-    void fly();
-    void attack();
-private:
-    int m_hitPoints;
-    int m_depthCharges;
+    ~AntiSubmarineFighter() override {
+        std::cout << "An antisubmarine fighter crashed." << std::endl;
+    }
+
+    void fly() override {
+        std::cout << "An antisubmarine fighter is flying (hp:" << hp << ", ammo:" << ammo << ")" << std::endl;
+    }
+
+    void attack() override {
+        std::cout << "An antisubmarine fighter is dropping depth charges..." << std::endl;
+    }
 };
-
-
-AntiSubmarine::AntiSubmarine(int hp, int depthCharges)
-    :m_hitPoints{hp}, m_depthCharges{depthCharges}
-{
-    print("An antiSubmarine has been created. ");
-}
-
-void AntiSubmarine::fly()
-{
-    print("The warplane is flying...\n");
-}
-
-void AntiSubmarine::attack()
-{
-    print("An antiSubmarine is dropping depthCharges...\n");
-}
-
-AntiSubmarine::~AntiSubmarine()
-{
-    print("An antiSubmarine is crashing... ");
-}
